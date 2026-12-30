@@ -7,7 +7,7 @@ from any web server.
 
 - `index.html`: the page markup and the ordered list of scripts.
 - `css/`: `style.css` for the game, `gate.css` for the Capy Air passcode gate.
-- `js/config.js`: Supabase settings (leave both empty for local-only play).
+- `js/cloud-setup.js`: Supabase settings (leave both empty for local-only play).
 - `js/*.js`: the game, split by feature. They are plain scripts sharing one global scope and load
   in the order listed in `index.html`, so code that runs at load time may only use things from
   earlier files.

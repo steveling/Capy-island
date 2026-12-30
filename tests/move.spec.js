@@ -51,7 +51,7 @@ function phoneStorage(players, active = players[0].id) {
 async function phone(page, { cloud = true, old = {}, fresh = {}, max = 0 } = {}) {
   await page.context().route(/^https?:\/\/(?!localhost[:/]|127\.0\.0\.1[:/])/, r => r.abort());
   if (!cloud)
-    await page.route('**/js/config.js?*', r =>
+    await page.route('**/js/cloud-setup.js?*', r =>
       r.fulfill({
         contentType: 'text/javascript',
         body: "const SUPABASE_URL = '';\nconst SUPABASE_ANON_KEY = '';\n"
