@@ -20,7 +20,7 @@ base.test('every script and stylesheet address carries its current fingerprint',
 /** open the game offline (no cloud), serving world.js from `serve(n)` on its n-th request */
 async function openWith(page, serve) {
   await page.context().route(/^https?:\/\/(?!localhost)/, r => r.abort());
-  await page.route('**/js/config.js?*', r =>
+  await page.route('**/js/cloud-setup.js?*', r =>
     r.fulfill({
       contentType: 'text/javascript',
       body: "const SUPABASE_URL = '';\nconst SUPABASE_ANON_KEY = '';\n"

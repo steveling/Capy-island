@@ -10,7 +10,7 @@ function gameOn(page) {
     page,
     /**
      * load the game.
-     *  - cloud: false (default) serves an empty js/config.js, i.e. local-only play;
+     *  - cloud: false (default) serves an empty js/cloud-setup.js, i.e. local-only play;
      *           true keeps the real config (the network to Supabase/CDNs is blocked either way,
      *           so cloud mode runs "offline").
      *  - storage: localStorage to start from (set before any game script runs).
@@ -18,7 +18,7 @@ function gameOn(page) {
     async open({ cloud = false, storage = {} } = {}) {
       await page.context().route(/^https?:\/\/(?!localhost)/, r => r.abort());
       if (!cloud)
-        await page.route('**/js/config.js?*', r =>
+        await page.route('**/js/cloud-setup.js?*', r =>
           r.fulfill({
             contentType: 'text/javascript',
             body: "const SUPABASE_URL = '';\nconst SUPABASE_ANON_KEY = '';\n"

@@ -2,7 +2,7 @@
 const { test, expect } = require('./fixtures');
 
 const noCloud = p =>
-  p.route('**/js/config.js?*', r =>
+  p.route('**/js/cloud-setup.js?*', r =>
     r.fulfill({
       contentType: 'text/javascript',
       body: "const SUPABASE_URL = '';\nconst SUPABASE_ANON_KEY = '';\n"
